@@ -1,0 +1,11 @@
+<h3>Todos List</h3>
+<p *ngif="!todoItems().length">Loading......</p>
+<form>
+    <label>Filter todos</label>
+<input name="searchTerm" type="text" [(ngModel)]="searchTrem" placeholder="Search todos..."/>
+</form>
+<ul class="todos">
+    @for(todo of todoItems()|filterTodos:searchTrem(); track todo.id){
+       <app-todo-item (todoToggled)="updateTodoItem($event)" [todo]="todo"></app-todo-item>
+    }
+</ul>
